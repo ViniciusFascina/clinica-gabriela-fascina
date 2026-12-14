@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melasma Descomplicado — Instituto Gabriela Fascina</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4EEE0;
+    --bg-soft:#EAE0C6;
+    --card:#FFFFFF;
+    --card-line:rgba(23,19,12,0.14);
+    --paper:#FBF6EA;
+    --paper-line:rgba(23,19,12,0.10);
+    --ink:#1B1712;
+    --skin:#106B49;
+    --skin-deep:#0B4F35;
+    --skin-bright:#2FA36F;
+    --clinical:#7C5D3B;
+    --clinical-deep:#5C4429;
+    --muted:#4A4038;
+    --muted-soft:#8A7F6E;
+    --gold:#A9825A;
+    --gold-deep:#7C5D3B;
+    --near-black:#17120D;
+    --font-cover:-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --max:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--muted);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    color:var(--ink);
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--skin);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:18px; height:1px;
+    background:var(--skin);
+    display:inline-block;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  section{position:relative;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(23,18,13,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(251,246,234,0.10);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:var(--max); margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand img{height:44px; width:auto;}
+  .brand span{font-family:'Fraunces', serif; font-size:16px; color:var(--paper); letter-spacing:0.02em;}
+  .nav-links{display:flex; gap:34px; font-size:14px; color:rgba(251,246,234,0.75);}
+  .nav-links a:hover{color:var(--skin-bright);}
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    padding:10px 18px;
+    border:1px solid var(--skin-bright);
+    color:var(--skin-bright);
+    border-radius:2px;
+    letter-spacing:0.04em;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--skin-bright); color:var(--paper);}
+  @media (max-width:800px){
+    .nav-links{display:none;}
+    .brand span{display:none;}
+    .nav-cta{align-self:flex-start; margin-top:-6px;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 60px;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(16,107,73,0.08), transparent 60%),
+      radial-gradient(ellipse 700px 500px at -10% 40%, rgba(169,130,90,0.12), transparent 60%);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.75fr; gap:56px; align-items:center;
+  }
+  .hero .eyebrow{
+    font-family:var(--font-cover);
+    font-weight:600;
+    letter-spacing:0.18em;
+    color:var(--gold);
+  }
+  .hero .eyebrow::before{background:var(--gold);}
+  .hero h1{
+    font-family:var(--font-cover);
+    font-weight:800;
+    letter-spacing:-0.015em;
+    font-size:clamp(32px, 4.4vw, 53px);
+    line-height:1.1;
+    margin:20px 0 22px;
+  }
+  .hero h1 strong{
+    font-weight:800; color:var(--gold); font-style:normal;
+  }
+  .hero p.lead{
+    font-family:var(--font-cover);
+    font-size:17px; color:var(--muted); max-width:500px; margin-bottom:30px;
+  }
+  .meta-row{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-bottom:34px;
+  }
+  .meta-pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--ink);
+    border:1px solid var(--card-line);
+    background:var(--bg-soft);
+    padding:8px 14px; border-radius:2px;
+    letter-spacing:0.03em;
+  }
+  .meta-pill b{color:var(--skin); font-weight:500;}
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--skin); color:var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.03em;
+    padding:16px 26px;
+    border-radius:2px;
+    font-weight:500;
+    transition:background 0.2s ease, transform 0.2s ease;
+  }
+  .btn-primary:hover{background:var(--skin-deep); color:var(--paper); transform:translateY(-1px);}
+  .btn-ghost{
+    display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--card-line);
+    color:var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    padding:15px 24px;
+    border-radius:2px;
+  }
+  .btn-ghost:hover{border-color:var(--skin); color:var(--skin);}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr; gap:40px;}
+    .hero-cover{max-width:320px; margin:0 auto;}
+  }
+
+  /* hero portrait block */
+  .hero-cover{position:relative;}
+  .hero-cover .frame{
+    position:relative;
+    border-radius:6px;
+    overflow:hidden;
+    border:1px solid var(--gold-deep);
+    box-shadow:0 24px 48px -20px rgba(23,19,12,0.22), 0 0 0 1px rgba(169,130,90,0.12);
+    aspect-ratio:9/13;
+  }
+  .hero-cover .frame img,
+  .hero-cover .frame video{width:100%; height:100%; object-fit:cover; object-position:top center; display:block;}
+  .vsl-unmute{
+    position:absolute; bottom:14px; right:14px;
+    display:flex; align-items:center; gap:8px;
+    background:rgba(23,18,13,0.72); backdrop-filter:blur(6px);
+    border:1px solid rgba(251,246,234,0.18); border-radius:2px;
+    padding:9px 14px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.03em;
+    color:var(--paper); cursor:pointer;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .vsl-unmute:hover{border-color:var(--skin-bright); color:var(--skin-bright);}
+  .hero-cover .badge-tag .dot{animation:pulse-dot 1.6s ease-in-out infinite;}
+  @keyframes pulse-dot{
+    0%,100%{opacity:1;}
+    50%{opacity:0.35;}
+  }
+  .hero-cover .cap{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-top:14px;
+  }
+  .hero-cover .cap span{
+    font-family:var(--font-cover);
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+  }
+  .hero-cover .cap span:first-child{color:var(--muted-soft);}
+  .hero-cover .cap span:last-child{color:var(--gold);}
+  .hero-cover .badge-tag{
+    position:absolute; top:14px; left:14px;
+    display:flex; align-items:center; gap:8px;
+    background:rgba(24,15,20,0.72); backdrop-filter:blur(6px);
+    border:1px solid var(--card-line); border-radius:2px;
+    padding:8px 12px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.04em;
+    color:var(--paper);
+  }
+  .hero-cover .badge-tag .dot{
+    width:6px; height:6px; border-radius:50%; background:var(--skin-bright);
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head{max-width:640px; margin-bottom:44px;}
+  .sec-head h2{font-size:clamp(26px,3.2vw,38px); margin-top:14px; line-height:1.15;}
+  .sec-head p{color:var(--muted); margin-top:14px; font-size:16px;}
+
+  /* ---------- VERDADE / PAIN ---------- */
+  .verdade{padding-top:90px; padding-bottom:40px;}
+  .pain-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
+    background:var(--card-line);
+    border:1px solid var(--card-line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .pain-item{
+    background:var(--card);
+    padding:26px 28px;
+    font-size:15.5px;
+    color:var(--muted);
+  }
+  .pain-item b{color:var(--ink); font-weight:500;}
+  @media (max-width:700px){ .pain-grid{grid-template-columns:1fr;} }
+
+  .pivot-line{
+    text-align:center; margin:56px auto 0; max-width:680px;
+  }
+  .pivot-line p{font-family:'Fraunces', serif; font-style:italic; font-size:22px; color:var(--ink); line-height:1.5;}
+  .pivot-line p .accent{color:var(--clinical); font-style:normal;}
+
+  /* ---------- CURRICULUM (3 camadas) ---------- */
+  .curriculo{padding-top:100px; padding-bottom:100px;}
+  .camadas{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+  }
+  .camada{
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:4px;
+    padding:30px 26px 28px;
+    box-shadow:0 2px 10px -6px rgba(23,19,12,0.10);
+  }
+  .camada .tag{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:20px;
+  }
+  .camada .tag .num{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted-soft);
+  }
+  .camada .depth-bar{
+    display:flex; gap:3px; align-items:flex-end; height:16px;
+  }
+  .camada .depth-bar i{width:4px; background:var(--card-line); border-radius:1px; display:block;}
+  .camada.superficial .depth-bar i:nth-child(1){background:var(--skin); height:16px;}
+  .camada.medio .depth-bar i:nth-child(1),
+  .camada.medio .depth-bar i:nth-child(2){background:var(--skin); height:16px;}
+  .camada.profundo .depth-bar i{background:var(--skin); height:16px;}
+  .camada h3{font-size:19px; margin-bottom:6px; color:var(--ink);}
+  .camada .sub{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--clinical); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:18px; display:block;}
+  .camada ul{list-style:none;}
+  .camada li{
+    font-size:14.5px; color:var(--muted);
+    padding:10px 0; border-top:1px solid var(--card-line);
+  }
+  .camada li:first-of-type{border-top:none; padding-top:0;}
+  @media (max-width:900px){ .camadas{grid-template-columns:1fr;} }
+
+  .indicacoes{margin-top:60px; padding-top:56px; border-top:1px solid var(--card-line);}
+  .ind-head{max-width:560px; margin-bottom:30px;}
+  .ind-head p{color:var(--muted); font-size:15.5px; margin-top:12px;}
+  .ind-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .ind-card{
+    border:1px solid var(--card-line); border-radius:4px;
+    padding:22px 20px; background:var(--bg-soft);
+  }
+  .ind-card .mono{font-size:10.5px; color:var(--clinical); text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:12px;}
+  .ind-card h4{font-family:'Fraunces', serif; font-size:17px; color:var(--ink); font-weight:500; margin-bottom:8px;}
+  .ind-card p{font-size:13.5px; color:var(--muted);}
+  @media (max-width:900px){ .ind-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .ind-grid{grid-template-columns:1fr;} }
+
+  /* ---------- INSTRUTORA ---------- */
+  .instrutora{padding:100px 0; background:var(--bg-soft); border-top:1px solid var(--card-line); border-bottom:1px solid var(--card-line);}
+  .inst-grid{
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; align-items:center;
+  }
+  .inst-photo{
+    position:relative; border-radius:4px; overflow:hidden;
+    aspect-ratio:4/5;
+    border:1px solid var(--card-line);
+  }
+  .inst-photo img{width:100%; height:100%; object-fit:cover; object-position:top center;}
+  .inst-name{font-size:clamp(24px,3vw,32px); margin-bottom:6px;}
+  .inst-role{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--skin); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:22px; display:block;}
+  .inst-bio{font-size:15.5px; color:var(--muted); max-width:560px; margin-bottom:26px;}
+  .cred-list{display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; margin-top:8px;}
+  .cred-list div{
+    font-size:13.5px; color:var(--muted);
+    padding-left:16px; position:relative;
+  }
+  .cred-list div::before{
+    content:''; position:absolute; left:0; top:8px;
+    width:6px; height:1px; background:var(--clinical);
+  }
+  @media (max-width:800px){ .inst-grid{grid-template-columns:1fr;} .cred-list{grid-template-columns:1fr;} }
+
+  /* ---------- FICHA / DETALHES ---------- */
+  .ficha{padding-top:100px; padding-bottom:100px;}
+  .ficha-card{
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:4px;
+    overflow:hidden;
+    box-shadow:0 2px 10px -6px rgba(23,19,12,0.10);
+  }
+  .ficha-top{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 30px; border-bottom:1px solid var(--card-line);
+  }
+  .ficha-top .mono{font-size:12px; color:var(--muted-soft); letter-spacing:0.08em; text-transform:uppercase;}
+  .ficha-top .mono.status{color:var(--clinical);}
+  .ficha-rows{display:grid; grid-template-columns:repeat(2,1fr);}
+  .ficha-row{
+    padding:22px 30px; border-bottom:1px solid var(--card-line);
+    border-right:1px solid var(--card-line);
+  }
+  .ficha-row:nth-child(2n){border-right:none;}
+  .ficha-row .label{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted-soft); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;}
+  .ficha-row .value{font-size:16px; color:var(--ink); font-family:'Fraunces', serif;}
+  @media (max-width:700px){ .ficha-rows{grid-template-columns:1fr;} .ficha-row{border-right:none;} }
+
+  .material-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:22px;
+  }
+  .material-card{
+    border:1px solid var(--card-line); border-radius:4px; padding:24px 26px;
+    background:var(--card);
+  }
+  .material-card .mono{font-size:11px; color:var(--skin); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:10px; display:block;}
+  .material-card p{font-size:14.5px; color:var(--muted);}
+  @media (max-width:700px){ .material-row{grid-template-columns:1fr;} }
+
+  /* ---------- INVESTIMENTO ---------- */
+  .investimento{padding:100px 0; background:var(--bg-soft); border-top:1px solid var(--card-line); border-bottom:1px solid var(--card-line);}
+  .invest-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:stretch;}
+  .invest-copy h2{font-size:clamp(26px,3.2vw,36px); margin-bottom:16px;}
+  .invest-copy p{font-size:15.5px; color:var(--muted); margin-bottom:14px; max-width:460px;}
+  .invest-copy ul{margin-top:20px; list-style:none;}
+  .invest-copy li{
+    font-size:14px; color:var(--muted); padding:9px 0 9px 18px; position:relative;
+    border-top:1px solid var(--card-line);
+  }
+  .invest-copy li:first-child{border-top:none;}
+  .invest-copy li::before{content:'—'; position:absolute; left:0; color:var(--clinical);}
+  .price-card{
+    position:relative;
+    background:var(--paper); color:var(--ink);
+    border-radius:20px; padding:40px 34px 30px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    box-shadow:0 20px 44px -20px rgba(23,19,12,0.20);
+  }
+  .price-card .mono{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--clinical-deep);}
+  .price-badge{
+    position:absolute; top:-10px; right:24px;
+    width:76px; height:76px; border-radius:50%;
+    background:var(--skin-deep); color:var(--paper);
+    border:3px solid var(--paper);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    box-shadow:0 10px 20px -6px rgba(11,79,53,0.45);
+  }
+  .price-badge .num{font-family:'Fraunces', serif; font-size:19px; font-weight:600; line-height:1;}
+  .price-badge .lbl{font-family:'IBM Plex Mono', monospace; font-size:6px; text-transform:uppercase; letter-spacing:0.05em; margin-top:3px; line-height:1.25; max-width:54px;}
+  .price-card .label-top{display:block; margin-bottom:14px;}
+  .price-card .total-small{font-size:14px; color:#6b5a4a; margin-bottom:6px;}
+  .price-card .total-small b{color:var(--ink); font-weight:600;}
+  .price-card .big-line{
+    display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap;
+    margin:16px 0 20px;
+  }
+  .price-card .qty-stack{display:flex; flex-direction:column; line-height:0.95;}
+  .price-card .qty-num{font-family:'Fraunces', serif; font-size:42px; font-weight:600; color:var(--ink);}
+  .price-card .qty-word{font-family:'Fraunces', serif; font-size:29px; font-weight:600; color:var(--ink);}
+  .price-card .qty-of{font-family:'Work Sans', sans-serif; font-size:14px; color:#8a7a68; margin-top:6px;}
+  .price-card .price-value{display:flex; align-items:flex-start; gap:6px; margin-left:2px;}
+  .price-card .price-value .cur{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600;
+    background:var(--clinical-deep); color:var(--paper); padding:5px 10px; border-radius:14px;
+    margin-top:14px;
+  }
+  .price-card .price-value .amount{font-family:'Fraunces', serif; font-size:68px; font-weight:600; color:var(--clinical-deep); line-height:0.85;}
+  .price-card .price-divider{border-top:1px dashed rgba(27,23,18,0.16); margin:0 0 22px;}
+  .price-card .parcela-info{display:flex; align-items:center; gap:14px; margin-bottom:20px;}
+  .price-card .icon-circle{
+    width:38px; height:38px; border-radius:50%; background:rgba(92,68,41,0.12);
+    display:flex; align-items:center; justify-content:center; color:var(--clinical-deep); flex-shrink:0;
+  }
+  .price-card .parcela-info p{font-size:14px; color:#5a4a3c; line-height:1.4;}
+  .price-card .parcela-info p b{color:var(--clinical-deep);}
+  .price-card .pay-methods{
+    display:flex; gap:8px; margin-bottom:24px; flex-wrap:wrap;
+  }
+  .price-card .pay-methods span{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    border:1px solid var(--paper-line); padding:7px 12px; border-radius:20px; color:#5a4a3c;
+    text-transform:uppercase; letter-spacing:0.04em;
+  }
+  .price-card .cta-divider{border-top:1px solid var(--paper-line); margin-bottom:22px;}
+  .price-card .btn-primary{width:100%; justify-content:center; background:var(--ink); color:var(--paper); border-radius:10px;}
+  .price-card .btn-primary:hover{background:var(--skin-deep); color:var(--paper);}
+  @media (max-width:800px){ .invest-grid{grid-template-columns:1fr;} }
+
+  /* ---------- REQUISITO ---------- */
+  .requisito{padding-top:70px; padding-bottom:70px;}
+  .req-box{
+    border:1px solid var(--card-line); border-radius:4px;
+    padding:30px 34px;
+    display:flex; gap:24px; align-items:flex-start;
+    background:var(--card);
+  }
+  .req-box .mark{
+    font-family:'Fraunces', serif; font-style:italic; font-size:34px; color:var(--clinical); line-height:1;
+  }
+  .req-box p{font-size:15px; color:var(--muted);}
+  .req-box p b{color:var(--ink);}
+
+  /* ---------- CTA FINAL ---------- */
+  .cta-final{
+    padding-top:110px; padding-bottom:100px; text-align:center;
+    background:
+      radial-gradient(ellipse 800px 400px at 50% 0%, rgba(16,107,73,0.22), transparent 65%),
+      var(--near-black);
+  }
+  .cta-final .eyebrow{justify-content:center; color:var(--skin-bright);}
+  .cta-final .eyebrow::before{display:none;}
+  .cta-final h2{
+    font-size:clamp(30px,4.4vw,50px); margin:20px auto 18px; max-width:760px; line-height:1.14;
+    color:var(--paper);
+  }
+  .cta-final h2 em{font-style:italic; color:var(--skin-bright); font-weight:400;}
+  .cta-final .sub{color:rgba(251,246,234,0.72); font-size:16px; margin-bottom:36px;}
+  .cta-final .meta-row{justify-content:center;}
+  .cta-final .meta-pill{background:rgba(251,246,234,0.08); border-color:rgba(251,246,234,0.18); color:var(--paper);}
+  .cta-final .meta-pill b{color:var(--skin-bright);}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--card-line); padding:50px 0 34px; background:var(--bg-soft);}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:30px;}
+  .foot-grid .brand{margin-bottom:14px;}
+  .foot-grid p, .foot-grid a{font-size:13.5px; color:var(--muted-soft);}
+  .foot-grid h4{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:12px;}
+  .foot-grid .col a{display:block; margin-bottom:8px;}
+  .foot-grid .col a:hover{color:var(--skin);}
+  .foot-bottom{
+    margin-top:40px; padding-top:22px; border-top:1px solid var(--card-line);
+    font-size:12px; color:var(--muted-soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+  @media (max-width:700px){ .foot-grid{grid-template-columns:1fr;} }
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* sticky mobile cta */
+  .sticky-cta{
+    position:fixed; bottom:0; left:0; right:0; z-index:60;
+    background:var(--bg-soft); border-top:1px solid var(--card-line);
+    padding:12px 18px; display:none;
+    align-items:center; justify-content:space-between; gap:14px;
+  }
+  .sticky-cta .info{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted);}
+  .sticky-cta .btn-primary{padding:12px 18px; font-size:12px;}
+  @media (max-width:800px){ .sticky-cta{display:flex;} body{padding-bottom:64px;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap">
+    <div class="brand">
+      <img src="https://static.wixstatic.com/media/147e68_cb450917d3bc42019d493c8b0b1a5180~mv2.png" alt="Instituto Gabriela Fascina">
+      <span>Instituto GF</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#curriculo">O Curso</a>
+      <a href="#instrutora">Gabriela</a>
+      <a href="#ficha">Detalhes</a>
+      <a href="#investimento">Investimento</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/5511918473128?text=Ol%C3%A1%2C%20Gabi!%20Vim%20pela%20landing%20page%20e%20quero%20garantir%20minha%20vaga%20no%20curso%20Melasma%20Descomplicado%20(28%20de%20setembro)." target="_blank" rel="noopener">Garantir vaga →</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Formação presencial · 1 dia intensivo</span>
+      <h1>Melasma não é sorte.<br>É <strong>estratégia, conhecimento e domínio</strong>.</h1>
+      <p class="lead">Curso Melasma Descomplicado — uma imersão de 1 dia para você entender o melasma e as hipercromias de forma estratégica, sair do achismo e conduzir cada caso com segurança, raciocínio clínico e previsibilidade de resultado, com Gabriela Fascina.</p>
+      <div class="meta-row">
+        <span class="meta-pill"><b>28/set</b> · Jundiaí</span>
+        <span class="meta-pill"><b>08h30 às 17h30</b></span>
+        <span class="meta-pill"><b>8h</b> de certificação</span>
+        <span class="meta-pill">Turma reduzida</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://wa.me/5511918473128?text=Ol%C3%A1%2C%20Gabi!%20Vim%20pela%20landing%20page%20e%20quero%20garantir%20minha%20vaga%20no%20curso%20Melasma%20Descomplicado%20(28%20de%20setembro)." target="_blank" rel="noopener">Quero minha vaga na turma →</a>
+        <a class="btn-ghost" href="#ficha">Ver detalhes do curso</a>
+      </div>
+    </div>
+
+    <div class="hero-cover">
+      <div class="frame">
+        <video
+          class="vsl-video"
+          id="vsl-video"
+          poster="https://static.wixstatic.com/media/147e68_82010cb038084164a393b7661b2d0f0d~mv2.jpeg"
+          autoplay muted playsinline preload="metadata">
+          <source src="https://video.wixstatic.com/video/147e68_9e77af5a8e2c42a49e5360cf6b731d55/1080p/mp4/file.mp4" type="video/mp4">
+        </video>
+        <button class="vsl-unmute" id="vsl-unmute" type="button" aria-label="Ativar som do vídeo">
+          <svg id="vsl-icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+          <svg id="vsl-icon-unmuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <span id="vsl-unmute-label">Ativar som</span>
+        </button>
+        <div class="badge-tag"><span class="dot"></span> Melasma Descomplicado</div>
+      </div>
+      <div class="cap">
+        <span>Formação presencial</span>
+        <span>Gabriela Fascina</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="requisito wrap" style="padding-top:36px;">
+  <div class="req-box reveal">
+    <span class="mark">!</span>
+    <p><b>Para quem é este curso:</b> formação destinada exclusivamente a profissionais já formados e devidamente habilitados, conforme as normas vigentes de seus respectivos conselhos profissionais.</p>
+  </div>
+</section>
+
+<section class="verdade wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">A verdade que quase ninguém fala</span>
+    <h2>O melasma não volta por azar. Ele volta porque foi tratado como mancha — e não como o que realmente é: uma condição multifatorial, crônica e recidivante.</h2>
+    <p>O paciente não quer só um creme clareador ou um peeling isolado. Ele quer entender por que a mancha sempre volta — e finalmente parar de sentir que está perdendo tempo, dinheiro e esperança em tratamentos que não sustentam resultado.</p>
+    <p>Saber aplicar um ativo despigmentante é uma coisa. Saber diagnosticar o tipo de melasma, entender os gatilhos hormonais, vasculares e inflamatórios por trás de cada caso, e desenhar uma estratégia de manutenção é outra completamente diferente. Isso é o que separa quem trata mancha de quem trata melasma.</p>
+  </div>
+
+  <div class="pain-grid reveal">
+    <div class="pain-item">Trata todo melasma <b>com o mesmo protocolo</b>, sem diferenciar o tipo de pigmentação.</div>
+    <div class="pain-item">Vê a mancha <b>voltar em poucos meses</b> e não sabe explicar por quê.</div>
+    <div class="pain-item">Perde a confiança do paciente <b>quando o resultado não sustenta</b>.</div>
+    <div class="pain-item">Cobra pouco porque não tem <b>domínio clínico</b> para justificar o valor do tratamento.</div>
+  </div>
+
+  <div class="pivot-line reveal">
+    <p>Quando você entende <span class="accent">por que</span> o melasma se comporta como uma condição crônica — e não como uma mancha comum — você para de tratar sintoma e começa a tratar causa.</p>
+  </div>
+</section>
+
+<section class="curriculo wrap" id="curriculo">
+  <div class="sec-head reveal">
+    <span class="eyebrow">O que você vai dominar</span>
+    <h2>O MEDO de tratar melasma — seja por já ter visto o resultado voltar depois de meses de trabalho, seja por não saber lidar com a frustração do paciente quando a mancha recidiva.</h2>
+    <p>Aqui você não aprende receita pronta. Você entende o raciocínio clínico por trás de cada camada de decisão — do diagnóstico diferencial ao protocolo de ataque e manutenção, incluindo o uso estratégico de despigmentantes, ácidos e associações para cada tipo de melasma.</p>
+    <p>Entender por que o melasma volta, identificar os gatilhos reais de cada paciente e saber construir um plano de manutenção que sustenta resultado no longo prazo também faz parte do currículo.</p>
+    <p>O mercado está cheio de profissionais que aplicam produto. Existe um nicho pouco explorado: o de profissionais que entendem o <b style="color:var(--ink);">PORQUÊ</b> por trás de cada mancha.</p>
+    <p>ENTRE O RESULTADO QUE SOME E O RESULTADO QUE SUSTENTA, você pode se tornar a referência que os pacientes procuram quando já tentaram de tudo.</p>
+  </div>
+
+  <div class="camadas reveal">
+    <div class="camada superficial">
+      <div class="tag">
+        <span class="num">Etapa · 01</span>
+        <div class="depth-bar"><i></i><i></i><i></i></div>
+      </div>
+      <h3>Diagnóstico e Raciocínio Clínico</h3>
+      <span class="sub">Fundamento</span>
+      <ul>
+        <li>Fisiopatologia do melasma: hormonal, vascular e inflamatória</li>
+        <li>Diagnóstico diferencial: melasma x outras hipercromias</li>
+        <li>Classificação por profundidade: epidérmico, dérmico e misto</li>
+        <li>Anamnese estratégica e identificação de gatilhos</li>
+      </ul>
+    </div>
+    <div class="camada medio">
+      <div class="tag">
+        <span class="num">Etapa · 02</span>
+        <div class="depth-bar"><i></i><i></i><i></i></div>
+      </div>
+      <h3>Protocolo de Ataque</h3>
+      <span class="sub">Estratégia</span>
+      <ul>
+        <li>Seleção de ativos despigmentantes por tipo de melasma</li>
+        <li>Associação de ácidos e peelings químicos com segurança</li>
+        <li>Cronograma de tratamento e ordem de entrada dos ativos</li>
+        <li>Fotoproteção como parte do protocolo clínico, não como recomendação genérica</li>
+      </ul>
+    </div>
+    <div class="camada profundo">
+      <div class="tag">
+        <span class="num">Etapa · 03</span>
+        <div class="depth-bar"><i></i><i></i><i></i></div>
+      </div>
+      <h3>Manutenção e Prevenção de Recidiva</h3>
+      <span class="sub">Sustentação</span>
+      <ul>
+        <li>Protocolo de manutenção pós-clareamento</li>
+        <li>Como conduzir a expectativa do paciente sobre recidiva</li>
+        <li>Sinais de alerta e ajuste fino do protocolo</li>
+        <li>Fidelização pelo resultado sustentado no tempo</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="indicacoes reveal">
+    <div class="ind-head">
+      <span class="eyebrow">Protocolo por tipo de melasma</span>
+      <p>Você sai do curso sabendo exatamente qual estratégia usar para cada tipo de melasma e hipercromia que chegar até você:</p>
+    </div>
+    <div class="ind-grid">
+      <div class="ind-card">
+        <span class="mono">tipo · 01</span>
+        <h4>MELASMA EPIDÉRMICO</h4>
+        <p>Protocolo de clareamento intensivo com foco em ativos de ação superficial.</p>
+      </div>
+      <div class="ind-card">
+        <span class="mono">tipo · 02</span>
+        <h4>MELASMA DÉRMICO E MISTO</h4>
+        <p>Manejo estratégico dos casos mais resistentes e de instalação mais profunda.</p>
+      </div>
+      <div class="ind-card">
+        <span class="mono">tipo · 03</span>
+        <h4>HIPERCROMIA PÓS-INFLAMATÓRIA</h4>
+        <p>Diferenciação e conduta para manchas de origem inflamatória, não hormonal.</p>
+      </div>
+      <div class="ind-card">
+        <span class="mono">tipo · 04</span>
+        <h4>MELASMA RECIDIVANTE</h4>
+        <p>Critério clínico para retomar o tratamento em pacientes que já passaram por outros protocolos sem sucesso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="instrutora" id="instrutora">
+  <div class="wrap inst-grid">
+    <div class="inst-photo reveal">
+      <img src="https://static.wixstatic.com/media/147e68_105bd9d32036402d963af5f6928bf5f7~mv2.jpeg" alt="Gabriela Fascina">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Quem conduz o curso</span>
+      <h3 class="inst-name" style="margin-top:14px;">Gabriela Fascina</h3>
+      <span class="inst-role">Farmacêutica esteta · 20+ anos de experiência</span>
+      <p class="inst-bio">Formada em Farmácia pela USF Bragança Paulista, com MBA em Farmácia Estética. Especialista em procedimentos faciais, bioestimuladores de colágeno, harmonização orofacial e tratamentos capilares — com mais de 20 cursos de especialização, é referência no mercado de estética avançada, com centenas de casos de melasma e hipercromia acompanhados na prática clínica.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ficha wrap" id="ficha">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Ficha do curso</span>
+    <h2>Tudo o que você precisa saber antes de garantir a vaga.</h2>
+  </div>
+
+  <div class="ficha-card reveal">
+    <div class="ficha-top">
+      <span class="mono">Melasma Descomplicado — Formação Profissional Intensiva</span>
+      <span class="mono status">1 dia · 8h</span>
+    </div>
+    <div class="ficha-rows">
+      <div class="ficha-row"><div class="label">Data</div><div class="value">28 de setembro</div></div>
+      <div class="ficha-row"><div class="label">Horário</div><div class="value">08h30 às 17h30</div></div>
+      <div class="ficha-row"><div class="label">Carga horária</div><div class="value">8 horas — certificado incluso</div></div>
+      <div class="ficha-row"><div class="label">Unidade</div><div class="value">Jundiaí</div></div>
+      <div class="ficha-row"><div class="label">Local</div><div class="value">Ed. Golden Office — Sala 1610, 16º andar</div></div>
+      <div class="ficha-row"><div class="label">Endereço</div><div class="value">Rua Cap. Cassiano Ricardo de Toledo, 191</div></div>
+    </div>
+  </div>
+
+  <div class="material-row reveal">
+    <div class="material-card">
+      <span class="mono">Na matrícula</span>
+      <p>Acesso imediato a um e-book completo com todo o conteúdo teórico do curso.</p>
+    </div>
+    <div class="material-card">
+      <span class="mono">Durante o curso</span>
+      <p>Apostila impressa + material de apoio completo para acompanhamento prático e teórico.</p>
+    </div>
+  </div>
+</section>
+
+<section class="investimento" id="investimento">
+  <div class="wrap invest-grid">
+    <div class="invest-copy reveal">
+      <span class="eyebrow">Investimento</span>
+      <h2>Dominar melasma muda completamente o seu posicionamento clínico.</h2>
+      <p>Pacientes com melasma já tentaram de tudo — e estão dispostos a pagar por quem realmente entende o problema. Depois deste dia, você sai apta a diagnosticar com precisão, montar protocolos estratégicos e conduzir a expectativa do paciente sobre resultado e manutenção, com autoridade clínica.</p>
+      <ul>
+        <li>10 parcelas de R$ 175,00 no boleto bancário</li>
+        <li>1ª parcela com vencimento em 15/09/26</li>
+        <li>Sem juros e sem comprometer o limite do cartão de crédito</li>
+        <li>Certificado de 8h ao final do curso</li>
+        <li>Turma reduzida — atendimento próximo durante a prática</li>
+      </ul>
+    </div>
+    <div>
+      <div class="meta-row" style="margin-bottom:30px; justify-content:flex-end;">
+        <span class="meta-pill">Restam <b id="vagas-count-invest">8</b> vagas</span>
+      </div>
+      <div class="price-card reveal">
+      <div class="price-badge">
+        <span class="num">10x</span>
+        <span class="lbl">parcele em até</span>
+      </div>
+      <div>
+        <span class="mono label-top">Investimento no curso</span>
+        <div class="total-small">Valor total <b>R$ 1.750</b></div>
+
+        <div class="big-line">
+          <div class="qty-stack">
+            <span class="qty-num">10</span>
+            <span class="qty-word">boletos</span>
+            <span class="qty-of">de</span>
+          </div>
+          <div class="price-value">
+            <span class="cur">R$</span>
+            <span class="amount">175</span>
+          </div>
+        </div>
+
+        <div class="price-divider"></div>
+
+        <div class="parcela-info">
+          <span class="icon-circle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </span>
+          <p>1ª parcela em <b>15/09/26</b><br>no boleto bancário</p>
+        </div>
+
+        <div class="pay-methods">
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg> Boleto bancário</span>
+        </div>
+      </div>
+      <div class="cta-divider"></div>
+      <a class="btn-primary" href="https://wa.me/5511918473128?text=Ol%C3%A1%2C%20Gabi!%20Vim%20pela%20landing%20page%20e%20quero%20garantir%20minha%20vaga%20no%20curso%20Melasma%20Descomplicado%20(28%20de%20setembro).%20Pode%20me%20passar%20as%20condi%C3%A7%C3%B5es%20de%20pagamento%3F" target="_blank" rel="noopener">Falar com a equipe →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="curriculo wrap" id="faq" style="padding-top:70px; padding-bottom:100px;">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Perguntas frequentes</span>
+    <h2>Antes de garantir sua vaga.</h2>
+  </div>
+  <div class="camadas reveal" style="grid-template-columns:1fr 1fr;">
+    <div class="camada">
+      <h3 style="font-size:16px;">Preciso levar algum material?</h3>
+      <p style="font-size:14.5px; color:var(--muted); margin-top:10px;">Não. Você recebe o e-book completo na matrícula e a apostila impressa + material de apoio no dia do curso — é só chegar.</p>
+    </div>
+    <div class="camada">
+      <h3 style="font-size:16px;">Posso parcelar?</h3>
+      <p style="font-size:14.5px; color:var(--muted); margin-top:10px;">Sim, em até 10x de R$ 175,00 sem juros no boleto bancário para não precisar comprometer o limite do seu cartão de crédito.</p>
+    </div>
+    <div class="camada">
+      <h3 style="font-size:16px;">Preciso ter experiência prévia com tratamento de melasma?</h3>
+      <p style="font-size:14.5px; color:var(--muted); margin-top:10px;">O curso parte dos fundamentos científicos e avança até a estratégia clínica — funciona tanto pra quem já trata melasma e quer domínio real quanto pra quem está começando com o tema, desde que já seja profissional habilitado.</p>
+    </div>
+    <div class="camada">
+      <h3 style="font-size:16px;">Eu recebo certificado?</h3>
+      <p style="font-size:14.5px; color:var(--muted); margin-top:10px;">Você recebe certificado de 8h de carga horária ao final do dia presencial, com conteúdo teórico e prático completo.</p>
+    </div>
+    <div class="camada">
+      <h3 style="font-size:16px;">Posso tirar dúvidas depois do curso?</h3>
+      <p style="font-size:14.5px; color:var(--muted); margin-top:10px;">Sim — o contato com a equipe fica aberto pelo WhatsApp para dúvidas sobre a aplicação dos protocolos ensinados. E tem mais: a rede de apoio é tão importante quanto o conteúdo técnico. Por termos alunos multidisciplinares, a troca de experiência faz essa rede se tornar cada vez mais forte — e essa rede precisa de você!</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final wrap">
+  <span class="eyebrow">Última verdade pra você</span>
+  <h2>Quem domina melasma <em>não perde paciente pra recidiva</em>.<br>Tem estratégia.</h2>
+  <p class="sub">28 de setembro · Jundiaí · Turma reduzida para manter a qualidade do atendimento.</p>
+  <div class="meta-row" style="margin-bottom:34px;">
+    <span class="meta-pill"><b>8h</b> de certificação</span>
+    <span class="meta-pill">E-book liberado na matrícula</span>
+    <span class="meta-pill">Apostila + material de apoio</span>
+  </div>
+  <a class="btn-primary" href="https://wa.me/5511918473128?text=Ol%C3%A1%2C%20Gabi!%20Vim%20pela%20landing%20page%20e%20quero%20garantir%20minha%20vaga%20no%20curso%20Melasma%20Descomplicado%20(28%20de%20setembro)." target="_blank" rel="noopener">Quero garantir minha vaga →</a>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">
+          <img src="https://static.wixstatic.com/media/147e68_cb450917d3bc42019d493c8b0b1a5180~mv2.png" alt="Instituto Gabriela Fascina" style="height:40px;">
+          <span>Instituto Gabriela Fascina</span>
+        </div>
+        <p style="max-width:280px;">Educação que transforma: cursos de estética avançada com foco em técnica, segurança e resultado clínico real.</p>
+      </div>
+      <div class="col">
+        <h4>Contato</h4>
+        <a href="https://wa.me/5511918473128" target="_blank" rel="noopener">(11) 91847-3128</a>
+        <a href="mailto:institutogabrielafascina@gmail.com">institutogabrielafascina@gmail.com</a>
+        <a href="https://www.instagram.com/insitutogabrielafascina" target="_blank" rel="noopener">@institutogabrielafascina</a>
+      </div>
+      <div class="col">
+        <h4>Local do curso</h4>
+        <a href="#ficha">Ed. Golden Office, Sala 1610</a>
+        <a href="#ficha">Rua Cap. Cassiano Ricardo de Toledo, 191</a>
+        <a href="#ficha">Jundiaí — SP</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Instituto Gabriela Fascina</span>
+      <span>Melasma Descomplicado — Turma 28 de setembro</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <span class="info">28/set · 10x de R$175 no boleto</span>
+  <a class="btn-primary" href="https://wa.me/5511918473128?text=Ol%C3%A1%2C%20Gabi!%20Vim%20pela%20landing%20page%20e%20quero%20garantir%20minha%20vaga%20no%20curso%20Melasma%20Descomplicado%20(28%20de%20setembro)." target="_blank" rel="noopener">Garantir vaga</a>
+</div>
+
+<script>
+  // Dentro de um iframe (ex: embutido no Wix), "position: fixed" fica preso à
+  // altura do próprio iframe em vez da tela real do celular — desliga a barra fixa nesse contexto.
+  (function(){
+    const isEmbedded = window.self !== window.top;
+    if(isEmbedded){
+      const bar = document.querySelector('.sticky-cta');
+      if(bar) bar.style.display = 'none';
+      document.body.style.paddingBottom = '0';
+    }
+  })();
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Vagas restantes — editar VAGAS_RESTANTES para atualizar em todos os pontos da página
+  (function(){
+    const VAGAS_RESTANTES = 8;
+    document.querySelectorAll('#vagas-count-invest').forEach(function(el){
+      el.textContent = VAGAS_RESTANTES;
+    });
+  })();
+
+  // VSL — playlist alternando os vídeos em loop no mesmo player
+  (function(){
+    const video = document.getElementById('vsl-video');
+    if(!video) return;
+    const playlist = [
+      'https://video.wixstatic.com/video/147e68_9e77af5a8e2c42a49e5360cf6b731d55/1080p/mp4/file.mp4',
+      'https://video.wixstatic.com/video/147e68_9ac1b7b6a92a49a78fbda9769746c282/480p/mp4/file.mp4',
+      'https://video.wixstatic.com/video/147e68_4780e0fc0d5541039497c08d045cfaac/480p/mp4/file.mp4'
+    ];
+    let idx = 0;
+    video.addEventListener('ended', function(){
+      idx = (idx + 1) % playlist.length;
+      video.src = playlist[idx];
+      video.play().catch(function(){});
+    });
+  })();
+
+  // VSL — botão de ativar/desativar som
+  (function(){
+    const video = document.getElementById('vsl-video');
+    const btn = document.getElementById('vsl-unmute');
+    if(!video || !btn) return;
+    const iconMuted = document.getElementById('vsl-icon-muted');
+    const iconUnmuted = document.getElementById('vsl-icon-unmuted');
+    const label = document.getElementById('vsl-unmute-label');
+
+    btn.addEventListener('click', function(){
+      video.muted = !video.muted;
+      if(!video.muted){ video.play().catch(function(){}); }
+      iconMuted.style.display = video.muted ? 'block' : 'none';
+      iconUnmuted.style.display = video.muted ? 'none' : 'block';
+      label.textContent = video.muted ? 'Ativar som' : 'Silenciar';
+    });
+  })();
+</script>
+
+</body>
+</html>

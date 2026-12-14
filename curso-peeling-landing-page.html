@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso Avançado de Peeling — Instituto Gabriela Fascina</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#180F14;
+    --bg-soft:#221720;
+    --card:#2B1D26;
+    --card-line:rgba(227,169,140,0.16);
+    --paper:#F4EBE0;
+    --paper-line:rgba(26,17,22,0.1);
+    --ink:#1A1116;
+    --skin:#E3A98C;
+    --skin-deep:#B5654A;
+    --clinical:#93AD9B;
+    --clinical-deep:#5E7A68;
+    --muted:#C9B9BC;
+    --muted-soft:#8C7A82;
+    --gold:#C9AC7B;
+    --gold-deep:#8A7048;
+    --font-cover:-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --max:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--muted);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    color:var(--paper);
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--skin);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:18px; height:1px;
+    background:var(--skin);
+    display:inline-block;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  section{position:relative;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(24,15,20,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--card-line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:var(--max); margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand img{height:44px; width:auto;}
+  .brand span{font-family:'Fraunces', serif; font-size:16px; color:var(--paper); letter-spacing:0.02em;}
+  .nav-links{display:flex; gap:34px; font-size:14px; color:var(--muted);}
+  .nav-links a:hover{color:var(--skin);}
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    padding:10px 18px;
+    border:1px solid var(--skin);
+    color:var(--skin);
+    border-radius:2px;
+    letter-spacing:0.04em;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--skin); color:var(--ink);}
+  @media (max-width:800px){
+    .nav-links{display:none;}
+    .brand span{display:none;}
+    .nav-cta{align-self:flex-start; margin-top:-6px;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 60px;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(147,173,155,0.12), transparent 60%),
+      radial-gradient(ellipse 700px 500px at -10% 40%, rgba(227,169,140,0.10), transparent 60%);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.75fr; gap:56px; align-items:center;
+  }
+  .hero .eyebrow{
+    font-family:var(--font-cover);
+    font-weight:600;
+    letter-spacing:0.18em;
+    color:var(--gold);
+  }
+  .hero .eyebrow::before{background:var(--gold);}
+  .hero h1{
+    font-family:var(--font-cover);
+    font-weight:800;
+    letter-spacing:-0.015em;
+    font-size:clamp(32px, 4.4vw, 53px);
+    line-height:1.1;
+    margin:20px 0 22px;
+  }
+  .hero h1 strong{
+    font-weight:800; color:var(--gold); font-style:normal;
+  }
+  .hero p.lead{
+    font-family:var(--font-cover);
+    font-size:17px; color:var(--muted); max-width:500px; margin-bottom:30px;
+  }
+  .meta-row{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-bottom:34px;
+  }
+  .meta-pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--paper);
+    border:1px solid var(--card-line);
+    background:var(--bg-soft);
+    padding:8px 14px; border-radius:2px;
+    letter-spacing:0.03em;
+  }
+  .meta-pill b{color:var(--skin); font-weight:500;}
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:10px;
+    background:var(--skin); color:var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.03em;
+    padding:16px 26px;
+    border-radius:2px;
+    font-weight:500;
+    transition:background 0.2s ease, transform 0.2s ease;
+  }
+  .btn-primary:hover{background:var(--skin-deep); color:var(--paper); transform:translateY(-1px);}
+  .btn-ghost{
+    display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--card-line);
+    color:var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    padding:15px 24px;
+    border-radius:2px;
+  }
+  .btn-ghost:hover{border-color:var(--skin); color:var(--skin);}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr; gap:40px;}
+    .hero-cover{max-width:320px; margin:0 auto;}
+  }
+
+  /* apostila cover block */
+  .hero-cover{position:relative;}
+  .hero-cover .frame{
+    position:relative;
+    border-radius:6px;
+    overflow:hidden;
+    border:1px solid var(--gold-deep);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,172,123,0.08);
+  }
+  .hero-cover img{width:100%; height:auto; display:block;}
+  .hero-cover .cap{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-top:14px;
+  }
+  .hero-cover .cap span{
+    font-family:var(--font-cover);
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+  }
+  .hero-cover .cap span:first-child{color:var(--muted-soft);}
+  .hero-cover .cap span:last-child{color:var(--gold);}
+
+  /* ---------- HERO VSL ---------- */
+  .vsl-frame{position:relative; background:var(--bg-soft);}
+  .vsl-video{width:100%; height:100%; object-fit:cover; display:block; aspect-ratio:760/1075;}
+  .vsl-play-badge{
+    position:absolute; top:14px; left:14px;
+    display:flex; align-items:center; gap:8px;
+    background:rgba(24,15,20,0.72); backdrop-filter:blur(6px);
+    border:1px solid var(--card-line); border-radius:2px;
+    padding:8px 12px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.04em;
+    color:var(--paper);
+  }
+  .vsl-play-badge .dot{
+    width:6px; height:6px; border-radius:50%; background:var(--skin);
+    animation:pulse-dot 1.6s ease-in-out infinite;
+  }
+  .vsl-unmute{
+    position:absolute; bottom:14px; right:14px;
+    display:flex; align-items:center; gap:8px;
+    background:rgba(24,15,20,0.72); backdrop-filter:blur(6px);
+    border:1px solid var(--card-line); border-radius:2px;
+    padding:9px 14px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.03em;
+    color:var(--paper); cursor:pointer;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .vsl-unmute:hover{border-color:var(--skin); color:var(--skin);}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head{max-width:640px; margin-bottom:44px;}
+  .sec-head h2{font-size:clamp(26px,3.2vw,38px); margin-top:14px; line-height:1.15;}
+  .sec-head p{color:var(--muted); margin-top:14px; font-size:16px;}
+
+  /* ---------- VERDADE / PAIN ---------- */
+  .verdade{padding-top:90px; padding-bottom:40px;}
+  .pain-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:1px;
+    background:var(--card-line);
+    border:1px solid var(--card-line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .pain-item{
+    background:var(--bg);
+    padding:26px 28px;
+    font-size:15.5px;
+    color:var(--muted);
+  }
+  .pain-item b{color:var(--paper); font-weight:500;}
+  @media (max-width:700px){ .pain-grid{grid-template-columns:1fr;} }
+
+  .pivot-line{
+    text-align:center; margin:56px auto 0; max-width:680px;
+  }
+  .pivot-line p{font-family:'Fraunces', serif; font-style:italic; font-size:22px; color:var(--paper); line-height:1.5;}
+  .pivot-line p .accent{color:var(--clinical); font-style:normal;}
+
+  /* ---------- CURRICULUM (3 camadas) ---------- */
+  .curriculo{padding-top:100px; padding-bottom:100px;}
+  .camadas{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+  }
+  .camada{
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:4px;
+    padding:30px 26px 28px;
+  }
+  .camada .tag{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:20px;
+  }
+  .camada .tag .num{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted-soft);
+  }
+  .camada .depth-bar{
+    display:flex; gap:3px; align-items:flex-end; height:16px;
+  }
+  .camada .depth-bar i{width:4px; background:var(--card-line); border-radius:1px; display:block;}
+  .camada.superficial .depth-bar i:nth-child(1){background:var(--skin); height:16px;}
+  .camada.medio .depth-bar i:nth-child(1),
+  .camada.medio .depth-bar i:nth-child(2){background:var(--skin); height:16px;}
+  .camada.profundo .depth-bar i{background:var(--skin); height:16px;}
+  .camada h3{font-size:19px; margin-bottom:6px; color:var(--paper);}
+  .camada .sub{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--clinical); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:18px; display:block;}
+  .camada ul{list-style:none;}
+  .camada li{
+    font-size:14.5px; color:var(--muted);
+    padding:10px 0; border-top:1px solid var(--card-line);
+  }
+  .camada li:first-of-type{border-top:none; padding-top:0;}
+  @media (max-width:900px){ .camadas{grid-template-columns:1fr;} }
+
+  .indicacoes{margin-top:60px; padding-top:56px; border-top:1px solid var(--card-line);}
+  .ind-head{max-width:560px; margin-bottom:30px;}
+  .ind-head p{color:var(--muted); font-size:15.5px; margin-top:12px;}
+  .ind-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .ind-card{
+    border:1px solid var(--card-line); border-radius:4px;
+    padding:22px 20px; background:var(--bg-soft);
+  }
+  .ind-card .mono{font-size:10.5px; color:var(--clinical); text-transform:uppercase; letter-spacing:0.08em; display:block; margin-bottom:12px;}
+  .ind-card h4{font-family:'Fraunces', serif; font-size:17px; color:var(--paper); font-weight:500; margin-bottom:8px;}
+  .ind-card p{font-size:13.5px; color:var(--muted);}
+  @media (max-width:900px){ .ind-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .ind-grid{grid-template-columns:1fr;} }
+
+  /* ---------- INSTRUTORA ---------- */
+  .instrutora{padding:100px 0; background:var(--bg-soft); border-top:1px solid var(--card-line); border-bottom:1px solid var(--card-line);}
+  .inst-grid{
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:56px; align-items:center;
+  }
+  .inst-photo{
+    position:relative; border-radius:4px; overflow:hidden;
+    aspect-ratio:4/5;
+    border:1px solid var(--card-line);
+  }
+  .inst-photo img{width:100%; height:100%; object-fit:cover; object-position:top center;}
+  .inst-name{font-size:clamp(24px,3vw,32px); margin-bottom:6px;}
+  .inst-role{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--skin); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:22px; display:block;}
+  .inst-bio{font-size:15.5px; color:var(--muted); max-width:560px; margin-bottom:26px;}
+  .cred-list{display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; margin-top:8px;}
+  .cred-list div{
+    font-size:13.5px; color:var(--muted);
+    padding-left:16px; position:relative;
+  }
+  .cred-list div::before{
+    content:''; position:absolute; left:0; top:8px;
+    width:6px; height:1px; background:var(--clinical);
+  }
+  @media (max-width:800px){ .inst-grid{grid-template-columns:1fr;} .cred-list{grid-template-columns:1fr;} }
+
+  /* ---------- FICHA / DETALHES ---------- */
+  .ficha{padding-top:100px; padding-bottom:100px;}
+  .ficha-card{
+    background:var(--card);
+    border:1px solid var(--card-line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .ficha-top{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 30px; border-bottom:1px solid var(--card-line);
+  }
+  .ficha-top .mono{font-size:12px; color:var(--muted-soft); letter-spacing:0.08em; text-transform:uppercase;}
+  .ficha-top .mono.status{color:var(--clinical);}
+  .ficha-rows{display:grid; grid-template-columns:repeat(2,1fr);}
+  .ficha-row{
+    padding:22px 30px; border-bottom:1px solid var(--card-line);
+    border-right:1px solid var(--card-line);
+  }
+  .ficha-row:nth-child(2n){border-right:none;}
+  .ficha-row .label{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted-soft); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;}
+  .ficha-row .value{font-size:16px; color:var(--paper); font-family:'Fraunces', serif;}
+  @media (max-width:700px){ .ficha-rows{grid-template-columns:1fr;} .ficha-row{border-right:none;} }
+
+  .material-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:22px;
+  }
+  .material-card{
+    border:1px solid var(--card-line); border-radius:4px; padding:24px 26px;
+  }
+  .material-card .mono{font-size:11px; color:var(--skin); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:10px; display:block;}
+  .material-card p{font-size:14.5px; color:var(--muted);}
+  @media (max-width:700px){ .material-row{grid-template-columns:1fr;} }
+
+  /* ---------- INVESTIMENTO ---------- */
+  .investimento{padding:100px 0; background:var(--bg-soft); border-top:1px solid var(--card-line); border-bottom:1px solid var(--card-line);}
+  .invest-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:stretch;}
+  .invest-copy h2{font-size:clamp(26px,3.2vw,36px); margin-bottom:16px;}
+  .invest-copy p{font-size:15.5px; color:var(--muted); margin-bottom:14px; max-width:460px;}
+  .invest-copy ul{margin-top:20px; list-style:none;}
+  .invest-copy li{
+    font-size:14px; color:var(--muted); padding:9px 0 9px 18px; position:relative;
+    border-top:1px solid var(--card-line);
+  }
+  .invest-copy li:first-child{border-top:none;}
+  .invest-copy li::before{content:'—'; position:absolute; left:0; color:var(--clinical);}
+  .price-card{
+    position:relative;
+    background:var(--paper); color:var(--ink);
+    border-radius:20px; padding:40px 34px 30px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    box-shadow:0 24px 50px -22px rgba(0,0,0,0.4);
+  }
+  .price-card .mono{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--skin-deep);}
+  .price-badge{
+    position:absolute; top:-10px; right:24px;
+    width:76px; height:76px; border-radius:50%;
+    background:var(--skin-deep); color:var(--paper);
+    border:3px solid var(--paper);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    box-shadow:0 10px 20px -6px rgba(181,101,74,0.55);
+  }
+  .price-badge .num{font-family:'Fraunces', serif; font-size:19px; font-weight:600; line-height:1;}
+  .price-badge .lbl{font-family:'IBM Plex Mono', monospace; font-size:6px; text-transform:uppercase; letter-spacing:0.05em; margin-top:3px; line-height:1.25; max-width:54px;}
+  .price-card .label-top{display:block; margin-bottom:14px;}
+  .price-card .total-small{font-size:14px; color:#6d5b62; margin-bottom:6px;}
+  .price-card .total-small b{color:var(--ink); font-weight:600;}
+  .price-card .big-line{
+    display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap;
+    margin:16px 0 20px;
+  }
+  .price-card .qty-stack{display:flex; flex-direction:column; line-height:0.95;}
+  .price-card .qty-num{font-family:'Fraunces', serif; font-size:42px; font-weight:600; color:var(--ink);}
+  .price-card .qty-word{font-family:'Fraunces', serif; font-size:29px; font-weight:600; color:var(--ink);}
+  .price-card .qty-of{font-family:'Work Sans', sans-serif; font-size:14px; color:#8a7580; margin-top:6px;}
+  .price-card .price-value{display:flex; align-items:flex-start; gap:6px; margin-left:2px;}
+  .price-card .price-value .cur{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:600;
+    background:var(--skin-deep); color:var(--paper); padding:5px 10px; border-radius:14px;
+    margin-top:14px;
+  }
+  .price-card .price-value .amount{font-family:'Fraunces', serif; font-size:68px; font-weight:600; color:var(--skin-deep); line-height:0.85;}
+  .price-card .price-divider{border-top:1px dashed rgba(26,17,22,0.16); margin:0 0 22px;}
+  .price-card .parcela-info{display:flex; align-items:center; gap:14px; margin-bottom:20px;}
+  .price-card .icon-circle{
+    width:38px; height:38px; border-radius:50%; background:rgba(181,101,74,0.10);
+    display:flex; align-items:center; justify-content:center; color:var(--skin-deep); flex-shrink:0;
+  }
+  .price-card .parcela-info p{font-size:14px; color:#5a4a52; line-height:1.4;}
+  .price-card .parcela-info p b{color:var(--skin-deep);}
+  .price-card .pay-methods{
+    display:flex; gap:8px; margin-bottom:24px; flex-wrap:wrap;
+  }
+  .price-card .pay-methods span{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    border:1px solid var(--paper-line); padding:7px 12px; border-radius:20px; color:#5a4a52;
+    text-transform:uppercase; letter-spacing:0.04em;
+  }
+  .price-card .cta-divider{border-top:1px solid var(--paper-line); margin-bottom:22px;}
+  .price-card .btn-primary{width:100%; justify-content:center; background:var(--ink); color:var(--paper); border-radius:10px;}
+  .price-card .btn-primary:hover{background:var(--skin-deep); color:var(--paper);}
+  @media (max-width:800px){ .invest-grid{grid-template-columns:1fr;} }
+
+  /* ---------- REQUISITO ---------- */
+  .requisito{padding-top:70px; padding-bottom:70px;}
+  .req-box{
+    border:1px solid var(--card-line); border-radius:4px;
+    padding:30px 34px;
+    display:flex; gap:24px; align-items:flex-start;
+    background:var(--card);
+  }
+  .req-box .mark{
+    font-family:'Fraunces', serif; font-style:italic; font-size:34px; color:var(--clinical); line-height:1;
+  }
+  .req-box p{font-size:15px; color:var(--muted);}
+  .req-box p b{color:var(--paper);}
+
+  /* ---------- CTA FINAL ---------- */
+  .cta-final{
+    padding-top:110px; padding-bottom:100px; text-align:center;
+    background:
+      radial-gradient(ellipse 800px 400px at 50% 0%, rgba(227,169,140,0.10), transparent 65%);
+  }
+  .cta-final .eyebrow{justify-content:center;}
+  .cta-final .eyebrow::before{display:none;}
+  .cta-final h2{
+    font-size:clamp(30px,4.4vw,50px); margin:20px auto 18px; max-width:760px; line-height:1.14;
+  }
+  .cta-final h2 em{font-style:italic; color:var(--skin); font-weight:400;}
+  .cta-final .sub{color:var(--muted); font-size:16px; margin-bottom:36px;}
+  .cta-final .meta-row{justify-content:center;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--card-line); padding:50px 0 34px;}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:30px;}
+  .foot-grid .brand{margin-bottom:14px;}
+  .foot-grid p, .foot-grid a{font-size:13.5px; color:var(--muted-soft);}
+  .foot-grid h4{font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:12px;}
+  .foot-grid .col a{display:block; margin-bottom:8px;}
+  .foot-grid .col a:hover{color:var(--skin);}
+  .foot-bottom{
+    margin-top:40px; padding-top:22px; border-top:1px solid var(--card-line);
+    font-size:12px; color:var(--muted-soft); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+  @media (max-width:700px){ .foot-grid{grid-template-columns:1fr;} }
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* sticky mobile cta */
+  .sticky-cta{
+    position:fixed; bottom:0; left:0; right:0; z-index:60;
+    background:var(--bg-soft); border-top:1px solid var(--card-line);
+    padding:12px 18px; display:none;
+    align-items:center; justify-content:space-between; gap:14px;
+  }
+  .sticky-cta .info{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted);}
+  .sticky-cta .btn-primary{padding:12px 18px; font-size:12px;}
+  @media (max-width:800px){ .sticky-cta{display:flex;} body{padding-bottom:64px;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap">
+    <div class="brand">
+      <img src="https://static.wixstatic.com/media/147e68_cb450917d3bc42019d493c8b0b1a5180~mv2.png" alt="Instituto Gabriela Fascina">
+      <span>Instituto GF</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#curriculo">O Curso</a>
+      <a href="#instrutora">Gabriela</a>
+      <a href="#ficha">Detalhes</a>
+      <a href="#investimento">Investimento</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/5511918473128?text=Ol%C3%A1%2C%20Gabi!%20Vim%20pela%20landing%20page%20e%20quero%20garantir%20minha%20vaga%20no%20Curso%20Avan%C3%A7ado%20de%20Peeling%20(14%20e%2015%20de%20setembro)." target="_blank" rel="noopener">Garantir vaga →</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Formação presencial · Jundiaí</span>
+      <h1>Você não erra por falta de técnica.<br>Erra por falta de <strong>domínio</strong>.</h1>
+      <p class="lead">Curso Avançado de Peeling — 2 dias intensivos para sair da receita pronta e assumir o controle clínico real de cada resultado que você entrega, com Gabriela Fascina.</p>
+      <div class="meta-row">
+        <span class="meta-pill"><b>14 e 15/set</b> · Jundiaí</span>
+        <span class="meta-pill"><b>08h30 às 17h30</b></span>
+        <span class="meta-pill"><b>18h</b> de certificação</span>
+        <span class="meta-pill">Turma reduzida</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://wa.me/5511918473128?text=Ol%C3%A1%2C%20Gabi!%20Vim%20pela%20landing%20page%20e%20quero%20garantir%20minha%20vaga%20no%20Curso%20Avan%C3%A7ado%20de%20Peeling%20(14%20e%2015%20de%20setembro)." target="_blank" rel="noopener">Quero minha vaga na turma →</a>
+        <a class="btn-ghost" href="#ficha">Ver detalhes do curso</a>
+      </div>
+    </div>
+
+    <div class="hero-cover">
+      <div class="frame vsl-frame">
+        <video
+          class="vsl-video"
+          id="vsl-video"
+          poster="apostila-peeling-capa.jpg"
+          autoplay muted playsinline preload="metadata"
+          width="760" height="1075">
+        </video>
+        <button class="vsl-unmute" id="vsl-unmute" type="button" aria-label="Ativar som do vídeo">
+          <svg id="vsl-icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+          <svg id="vsl-icon-unmuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          <span id="vsl-unmute-label">Ativar som</span>
+        </button>
+        <div class="vsl-play-badge">
+          <span class="dot"></span> Assista antes de continuar
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="requisito wrap" style="padding-top:36px;">
+  <div class="req-box reveal">
+    <span class="mark">!</span>
+    <p><b>Para quem é este curso:</b> formação destinada exclusivamente a profissionais já formados e devidamente habilitados, conforme as normas vigentes de seus respectivos conselhos profissionais.</p>
+  </div>
+</section>
+
+<section class="verdade wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">A verdade que quase ninguém fala</span>
+    <h2>Não é o equipamento, o ambiente ou os diferenciais superficiais da clínica que fazem o paciente escolher você.</h2>
+    <p>Ele quer resultado e segurança. No peeling, o verdadeiro diferencial está no conhecimento técnico para avaliar cada paciente, raciocinar sobre a pele e escolher o procedimento adequado, além de saber conduzir possíveis intercorrências.</p>
+    <p>Saber aplicar um peeling é uma coisa. Saber pensar o peeling certo para cada paciente é outra. E isso é uma habilidade que poucos profissionais realmente dominam.</p>
+  </div>
+
+  <div class="pain-grid reveal">
+    <div class="pain-item"><b>Aplica ácido</b> sem entender profundamente a pele.</div>
+    <div class="pain-item">Trabalha <b>com medo</b> de manchar o paciente.</div>
+    <div class="pain-item"><b>Cobra barato</b> porque não se sente segura no protocolo.</div>
+    <div class="pain-item">Vive presa em <b>protocolos rasos</b>, copiados, sem estratégia.</div>
+  </div>
+
+  <div class="pivot-line reveal">
+    <p>Quando você entende <span class="accent">por que</span> o seu resultado não fideliza o paciente, você vai entender o quanto o mercado cosmético voltado para o peeling te enganou.</p>
+  </div>
+</section>
+
+<section class="curriculo wrap" id="curriculo">
+  <div class="sec-head reveal">
+    <span class="eyebrow">O que você vai dominar</span>
+    <h2>O MEDO de fazer peeling — seja por ter vivenciado de perto uma intercorrência, seja por acreditar que todo peeling pode gerar problemas inimagináveis se não for feito do jeito certo.</h2>
+    <p>Aqui você não aprende receita pronta. Você entende a decisão clínica por trás de cada camada de atuação — incluindo o uso correto de cada tipo de ácido e como montar o protocolo personalizado certo para cada caso: acne, melasma, rejuvenescimento e outras indicações.</p>
+    <p>Realmente o peeling requer raciocínio e destreza para ser feito, mas entender como a intercorrência começa, identificar o tipo da intercorrência e saber socorrer também faz parte do nosso currículo profissional.</p>
+    <p>O mundo está superlotado de profissionais que só fazem — e existe um nicho de mercado pouco explorado, que é o de profissionais que <b style="color:var(--paper);">RESOLVEM</b>.</p>
+    <p>ENTRE O SUCESSO, O INSUCESSO E A INTERCORRÊNCIA, você pode surfar nesse nicho de mercado e se tornar destaque profissional.</p>
+  </div>
+
+  <div class="indicacoes reveal">
+    <div class="ind-head">
+      <span class="eyebrow">Protocolo por indicação</span>
+      <p>Você sai do curso sabendo exatamente qual ácido usar e como montar o protocolo certo para cada objetivo clínico:</p>
+    </div>
+    <div class="ind-grid">
+      <div class="ind-card">
+        <span class="mono">indicação · 01</span>
+        <h4>ACNE E MARCAS</h4>
+        <p>Protocolo para controle de acne ativa, poros dilatados e marcas residuais.</p>
+      </div>
+      <div class="ind-card">
+        <span class="mono">indicação · 02</span>
+        <h4>HIPERCROMIAS E MELASMA</h4>
+        <p>Manejo seguro e eficiente nos diferentes tipos de hipercromia e seus gatilhos.</p>
+      </div>
+      <div class="ind-card">
+        <span class="mono">indicação · 03</span>
+        <h4>FLACIDEZ E REGENERADORES</h4>
+        <p>Associações e sinergias para textura, firmeza e fotoenvelhecimento.</p>
+      </div>
+      <div class="ind-card">
+        <span class="mono">indicação · 04</span>
+        <h4>INTERCORRÊNCIAS COM PEELING</h4>
+        <p>Critério clínico para adaptar ácido e protocolo a cada caso que chegar até você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="instrutora" id="instrutora">
+  <div class="wrap inst-grid">
+    <div class="inst-photo reveal">
+      <img src="https://static.wixstatic.com/media/147e68_82010cb038084164a393b7661b2d0f0d~mv2.jpeg" alt="Gabriela Fascina">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Quem conduz o curso</span>
+      <h3 class="inst-name" style="margin-top:14px;">Gabriela Fascina</h3>
+      <span class="inst-role">Farmacêutica esteta · 20+ anos de experiência</span>
+      <p class="inst-bio">Formada em Farmácia pela USF Bragança Paulista, com MBA em Farmácia Estética. Especialista em procedimentos faciais, bioestimuladores de colágeno, harmonização orofacial e tratamentos capilares — com mais de 20 cursos de especialização, é referência no mercado de estética avançada.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ficha wrap" id="ficha">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Ficha do curso</span>
+    <h2>Tudo o que você precisa saber antes de garantir a vaga.</h2>
+  </div>
+
+  <div class="ficha-card reveal">
+    <div class="ficha-top">
+      <span class="mono">Curso Avançado de Peeling — Formação Profissional Intensiva</span>
+      <span class="mono status">2 dias · 18h</span>
+    </div>
+    <div class="ficha-rows">
+      <div class="ficha-row"><div class="label">Data</div><div class="value">14 e 15 de setembro</div></div>
+      <div class="ficha-row"><div class="label">Horário</div><div class="value">08h30 às 17h30</div></div>
+      <div class="ficha-row"><div class="label">Carga horária</div><div class="value">18 horas — certificado incluso</div></div>
+      <div class="ficha-row"><div class="label">Unidade</div><div class="value">Jundiaí</div></div>
+      <div class="ficha-row"><div class="label">Local</div><div class="value">Ed. Golden Office — Sala 1610, 16º andar</div></div>
+      <div class="ficha-row"><div class="label">Endereço</div><div class="value">Rua Cap. Cassiano Ricardo de Toledo, 191</div></div>
+    </div>
+  </div>
+
+  <div class="material-row reveal">
+    <div class="material-card">
+      <span class="mono">Na matrícula</span>
+      <p>Acesso imediato a um e-book completo com todo o conteúdo teórico do curso.</p>
+    </div>
+    <div class="material-card">
+      <span class="mono">Durante o curso</span>
+      <p>Apostila impressa + material de apoio completo para acompanhamento prático e teórico.</p>
+    </div>
+  </div>
+</section>
+
+<section class="investimento" id="investimento">
+  <div class="wrap invest-grid">
+    <div class="invest-copy reveal">
+      <span class="eyebrow">Investimento</span>
+      <h2>Peeling é um dos procedimentos mais lucrativos da estética — quando bem feito.</h2>
+      <p>Mas só ganha dinheiro quem tem domínio. Depois desses 2 dias, você sai apta a criar protocolos exclusivos, justificar valores mais altos com autoridade clínica e fidelizar pacientes pelo resultado que entrega.</p>
+      <ul>
+        <li>10 parcelas de R$ 260,00 no boleto bancário</li>
+        <li>1ª parcela com vencimento em 20/09/26</li>
+        <li>Sem juros e sem comprometer o limite do cartão de crédito</li>
+        <li>Certificado de 18h ao final do curso</li>
+        <li>Turma reduzida — atendimento próximo durante a prática</li>
+      </ul>
+    </div>
+    <div>
+      <div class="meta-row" style="margin-bottom:30px; justify-content:flex-end;">
+        <span class="meta-pill">Restam <b id="vagas-count-invest">8</b> vagas</span>
+      </div>
+      <div class="price-card reveal">
+      <div class="price-badge">
+        <span class="num">10x</span>
+        <span class="lbl">parcele em até</span>
+      </div>
+      <div>
+        <span class="mono label-top">Investimento no curso</span>
+        <div class="total-small">Valor total <b>R$ 2.600</b></div>
+
+        <div class="big-line">
+          <div class="qty-stack">
+            <span class="qty-num">10</span>
+            <span class="qty-word">boletos</span>
+            <span class="qty-of">de</span>
+          </div>
+          <div class="price-value">
+            <span class="cur">R$</span>
+            <span class="amount">260</span>
+          </div>
+        </div>
+
+        <div class="price-divider"></div>
+
+        <div class="parcela-info">
+          <span class="icon-circle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </span>
+          <p>1ª parcela em <b>20/09/26</b><br>no boleto bancário</p>
+        </div>
+
+        <div class="pay-methods">
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg> Boleto bancário</span>
+        </div>
+      </div>
+      <div class="cta-divider"></div>
+      <a class="btn-primary" href="https://wa.me/5511918473128?text=Ol%C3%A1%2C%20Gabi!%20Vim%20pela%20landing%20page%20e%20quero%20garantir%20minha%20vaga%20no%20Curso%20Avan%C3%A7ado%20de%20Peeling%20(14%20e%2015%20de%20setembro).%20Pode%20me%20passar%20as%20condi%C3%A7%C3%B5es%20de%20pagamento%3F" target="_blank" rel="noopener">Falar com a equipe →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="curriculo wrap" id="faq" style="padding-top:70px; padding-bottom:100px;">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Perguntas frequentes</span>
+    <h2>Antes de garantir sua vaga.</h2>
+  </div>
+  <div class="camadas reveal" style="grid-template-columns:1fr 1fr;">
+    <div class="camada">
+      <h3 style="font-size:16px;">Preciso levar algum material?</h3>
+      <p style="font-size:14.5px; color:var(--muted); margin-top:10px;">Não. Você recebe o e-book completo na matrícula e a apostila impressa + material de apoio no dia do curso — é só chegar.</p>
+    </div>
+    <div class="camada">
+      <h3 style="font-size:16px;">Posso parcelar?</h3>
+      <p style="font-size:14.5px; color:var(--muted); margin-top:10px;">Sim, em até 10x de R$ 260,00 sem juros no boleto bancário para não precisar comprometer o limite do seu cartão de crédito.</p>
+    </div>
+    <div class="camada">
+      <h3 style="font-size:16px;">Preciso ter experiência prévia com peeling?</h3>
+      <p style="font-size:14.5px; color:var(--muted); margin-top:10px;">O curso parte dos fundamentos científicos e avança até a estratégia clínica — funciona tanto pra quem já aplica e quer domínio real quanto pra quem está começando com o procedimento, desde que já seja profissional habilitado.</p>
+    </div>
+    <div class="camada">
+      <h3 style="font-size:16px;">Eu recebo certificado?</h3>
+      <p style="font-size:14.5px; color:var(--muted); margin-top:10px;">Você recebe certificado de 18h de carga horária ao final das duas datas presenciais, com conteúdo teórico e prático completo.</p>
+    </div>
+    <div class="camada">
+      <h3 style="font-size:16px;">Posso tirar dúvidas depois do curso?</h3>
+      <p style="font-size:14.5px; color:var(--muted); margin-top:10px;">Sim — o contato com a equipe fica aberto pelo WhatsApp para dúvidas sobre a aplicação dos protocolos ensinados. E tem mais: a rede de apoio é tão importante quanto o conteúdo técnico. Por termos alunos multidisciplinares, a troca de experiência faz essa rede se tornar cada vez mais forte — e essa rede precisa de você!</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final wrap">
+  <span class="eyebrow">Última verdade pra você</span>
+  <h2>Quem domina peeling <em>não disputa preço</em>.<br>Tem autoridade.</h2>
+  <p class="sub">14 e 15 de setembro · Jundiaí · Turma reduzida para manter a qualidade do atendimento.</p>
+  <div class="meta-row" style="margin-bottom:34px;">
+    <span class="meta-pill"><b>18h</b> de certificação</span>
+    <span class="meta-pill">E-book liberado na matrícula</span>
+    <span class="meta-pill">Apostila + material de apoio</span>
+  </div>
+  <a class="btn-primary" href="https://wa.me/5511918473128?text=Ol%C3%A1%2C%20Gabi!%20Vim%20pela%20landing%20page%20e%20quero%20garantir%20minha%20vaga%20no%20Curso%20Avan%C3%A7ado%20de%20Peeling%20(14%20e%2015%20de%20setembro)." target="_blank" rel="noopener">Quero garantir minha vaga →</a>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">
+          <img src="https://static.wixstatic.com/media/147e68_cb450917d3bc42019d493c8b0b1a5180~mv2.png" alt="Instituto Gabriela Fascina" style="height:40px;">
+          <span>Instituto Gabriela Fascina</span>
+        </div>
+        <p style="max-width:280px;">Educação que transforma: cursos de estética avançada com foco em técnica, segurança e resultado clínico real.</p>
+      </div>
+      <div class="col">
+        <h4>Contato</h4>
+        <a href="https://wa.me/5511918473128" target="_blank" rel="noopener">(11) 91847-3128</a>
+        <a href="mailto:institutogabrielafascina@gmail.com">institutogabrielafascina@gmail.com</a>
+        <a href="https://www.instagram.com/insitutogabrielafascina" target="_blank" rel="noopener">@institutogabrielafascina</a>
+      </div>
+      <div class="col">
+        <h4>Local do curso</h4>
+        <a href="#ficha">Ed. Golden Office, Sala 1610</a>
+        <a href="#ficha">Rua Cap. Cassiano Ricardo de Toledo, 191</a>
+        <a href="#ficha">Jundiaí — SP</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Instituto Gabriela Fascina</span>
+      <span>Curso Avançado de Peeling — Turma 14 e 15 de setembro</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <span class="info">14 e 15/set · 10x de R$260 no boleto</span>
+  <a class="btn-primary" href="https://wa.me/5511918473128?text=Ol%C3%A1%2C%20Gabi!%20Vim%20pela%20landing%20page%20e%20quero%20garantir%20minha%20vaga%20no%20Curso%20Avan%C3%A7ado%20de%20Peeling%20(14%20e%2015%20de%20setembro)." target="_blank" rel="noopener">Garantir vaga</a>
+</div>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Vagas restantes — editar VAGAS_RESTANTES para atualizar em todos os pontos da página
+  (function(){
+    const VAGAS_RESTANTES = 8;
+    document.querySelectorAll('#vagas-count-invest').forEach(function(el){
+      el.textContent = VAGAS_RESTANTES;
+    });
+  })();
+
+  // VSL — playlist alternando vídeos em loop no mesmo player.
+  // A ordem de exibição é definida SOMENTE por esta lista — o <video> não tem <source> fixo.
+  (function(){
+    const video = document.getElementById('vsl-video');
+    if(!video) return;
+    const playlist = [
+      'https://video.wixstatic.com/video/147e68_fdc883bb5bac4838a711a9fcb8efe23f/1080p/mp4/file.mp4',
+      'https://video.wixstatic.com/video/147e68_8605a02e8f544780b7edafee1cb8fa4e/1080p/mp4/file.mp4',
+      'https://video.wixstatic.com/video/147e68_8c7d4fd465db403c8fef42014a652414/480p/mp4/file.mp4'
+    ];
+    let idx = 0;
+    video.src = playlist[idx];
+    video.play().catch(function(){});
+    video.addEventListener('ended', function(){
+      idx = (idx + 1) % playlist.length;
+      video.src = playlist[idx];
+      video.play().catch(function(){});
+    });
+  })();
+
+  // VSL — botão de ativar/desativar som
+  (function(){
+    const video = document.getElementById('vsl-video');
+    const btn = document.getElementById('vsl-unmute');
+    if(!video || !btn) return;
+    const iconMuted = document.getElementById('vsl-icon-muted');
+    const iconUnmuted = document.getElementById('vsl-icon-unmuted');
+    const label = document.getElementById('vsl-unmute-label');
+
+    btn.addEventListener('click', function(){
+      video.muted = !video.muted;
+      if(!video.muted){ video.play().catch(function(){}); }
+      iconMuted.style.display = video.muted ? 'block' : 'none';
+      iconUnmuted.style.display = video.muted ? 'none' : 'block';
+      label.textContent = video.muted ? 'Ativar som' : 'Silenciar';
+    });
+  })();
+
+</script>
+
+</body>
+</html>
